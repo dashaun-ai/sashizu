@@ -3,9 +3,10 @@ applications:
     memory: 1G
     disk-quota: 1G
     instances: 1
+    stack: cflinuxfs5
     path: target/sashizu-0.1.0-SNAPSHOT.jar
     buildpacks:
-      - java_buildpack_offline
+      - java_buildpack
     routes:
       - route: sashizu.apps.127-0-0-1.nip.io
       - route: sashizu.apps.internal
