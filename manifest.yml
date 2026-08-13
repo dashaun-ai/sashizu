@@ -1,0 +1,22 @@
+applications:
+  - name: sashizu
+    memory: 1G
+    disk-quota: 1G
+    instances: 1
+    path: target/sashizu-0.1.0-SNAPSHOT.jar
+    buildpacks:
+      - java_buildpack_offline
+    health-check-type: http
+    health-check-http-endpoint: /actuator/health/readiness
+    services:
+      - kansei-rabbitmq
+      - kansei-grafana-lgtm
+    env:
+      JBP_CONFIG_OPEN_JDK_JRE: '{ jre: { version: 25.+ } }'
+      SASHIZU_GIT_URI: https://github.com/dashaun-ai/okite.git
+      SASHIZU_GIT_DEFAULT_LABEL: main
+      SASHIZU_DOCKER_COMPOSE_ENABLED: "false"
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://lgtm.kansei-services.svc.cluster.local:4318/v1/traces
+      OTEL_EXPORTER_OTLP_METRICS_ENDPOINT: http://lgtm.kansei-services.svc.cluster.local:4318/v1/metrics
+      OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: http://lgtm.kansei-services.svc.cluster.local:4318/v1/logs
+      MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "1.0"

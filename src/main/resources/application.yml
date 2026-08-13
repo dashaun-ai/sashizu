@@ -1,0 +1,65 @@
+server:
+  port: ${PORT:8888}
+
+spring:
+  application:
+    name: sashizu
+  threads:
+    virtual:
+      enabled: true
+  cloud:
+    config:
+      server:
+        accept-empty: false
+        git:
+          uri: ${SASHIZU_GIT_URI:https://github.com/dashaun-ai/okite.git}
+          default-label: ${SASHIZU_GIT_DEFAULT_LABEL:main}
+          try-master-branch: false
+          clone-on-start: true
+          force-pull: true
+          delete-untracked-branches: true
+          refresh-rate: 0
+          timeout: 10
+    bus:
+      destination: sashizu.config
+  rabbitmq:
+    host: ${SASHIZU_RABBITMQ_HOST:localhost}
+    port: ${SASHIZU_RABBITMQ_PORT:5672}
+    username: ${SASHIZU_RABBITMQ_USER:kansei}
+    password: ${SASHIZU_RABBITMQ_PASSWORD:kansei}
+  docker:
+    compose:
+      enabled: ${SASHIZU_DOCKER_COMPOSE_ENABLED:true}
+      file: compose.yaml
+      lifecycle-management: start-only
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,busrefresh
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when-authorized
+  otlp:
+    metrics:
+      export:
+        url: ${OTEL_EXPORTER_OTLP_METRICS_ENDPOINT:http://localhost:4318/v1/metrics}
+        step: 10s
+  opentelemetry:
+    logging:
+      export:
+        otlp:
+          endpoint: ${OTEL_EXPORTER_OTLP_LOGS_ENDPOINT:http://localhost:4318/v1/logs}
+    resource-attributes:
+      service.name: sashizu
+      service.namespace: dashaun-ai
+    tracing:
+      export:
+        otlp:
+          endpoint: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:http://localhost:4318/v1/traces}
+  tracing:
+    sampling:
+      probability: ${MANAGEMENT_TRACING_SAMPLING_PROBABILITY:1.0}
