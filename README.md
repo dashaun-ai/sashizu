@@ -77,6 +77,10 @@ Protect `/monitor` and `/actuator/busrefresh` at the route or application securi
 exposing Sashizu publicly. The default project deliberately does not invent a platform identity or
 secret contract.
 
+Sashizu itself is intentionally not a Config Client. Its Git URI, RabbitMQ binding, OTLP endpoints,
+and Docker Compose switch are bootstrap configuration: asking the configuration server to configure
+itself would create a circular startup dependency.
+
 ## Configuration
 
 | Environment variable | Default | Purpose |
