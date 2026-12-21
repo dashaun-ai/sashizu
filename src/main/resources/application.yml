@@ -1,5 +1,9 @@
 server:
   port: ${PORT:8888}
+  tomcat:
+    servlet:
+      # [Spring App Advisor] TODO: Decide whether to keep absolute Tomcat redirects. (See https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2.0-M2-Release-Notes#use-relative-redirects) [guide: spring-boot-4-recipes/boot42]
+      use-relative-redirects: false
 
 spring:
   application:
