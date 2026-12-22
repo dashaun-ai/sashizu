@@ -22,7 +22,7 @@ applications:
       SASHIZU_GIT_DEFAULT_LABEL: main
       SASHIZU_DOCKER_COMPOSE_ENABLED: "false"
       SASHIZU_RABBITMQ_HOST: rabbitmq.kansei-services.svc.cluster.local
-      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://lgtm.kansei-services.svc.cluster.local:4318/v1/traces
-      OTEL_EXPORTER_OTLP_METRICS_ENDPOINT: http://lgtm.kansei-services.svc.cluster.local:4318/v1/metrics
-      OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: http://lgtm.kansei-services.svc.cluster.local:4318/v1/logs
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://172.20.0.1:4318/v1/traces
+      OTEL_EXPORTER_OTLP_METRICS_ENDPOINT: http://172.20.0.1:4318/v1/metrics
+      OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: http://172.20.0.1:4318/v1/logs
       MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "1.0"
