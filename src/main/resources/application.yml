@@ -1,5 +1,9 @@
 server:
   port: ${PORT:8888}
+  tomcat:
+    servlet:
+      # Keeps absolute redirects, the behavior before Spring Boot 4.2, so the upgrade changes nothing for clients.
+      use-relative-redirects: false
 
 spring:
   application:
