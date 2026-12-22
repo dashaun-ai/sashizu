@@ -32,6 +32,8 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- Spring Enterprise patch releases (four-part versions), added by Spring Application Advisor. They are newer than
+                 the versions in the 4.2.1 parent. Remove them when the parent moves past 4.2.1. -->
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-amqp</artifactId>
