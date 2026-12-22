@@ -101,3 +101,12 @@ itself would create a circular startup dependency.
 export JAVA_HOME=$HOME/.sdkman/candidates/java/25.0.3-librca
 ./mvnw verify
 ```
+
+## Release and deployment
+
+A merge to `main` is all it takes. Advisor Promote tests the commit and pushes the next tag, `release.yml` builds,
+signs, and publishes the JAR to the private Nexus, and `deploy.yml` deploys that JAR to `dashaun-ai` / `prod` on tetsube.
+A failed health check rolls the app back. Redeploy a release with `gh workflow run deploy -f tag=v1.2.3`.
+
+The app has only the internal route `sashizu.apps.internal`, because `/monitor` and `/actuator/busrefresh` have no
+login. Every app that reads its configuration from here needs a network policy to Sashizu on port 8080.
