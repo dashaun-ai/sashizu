@@ -3,7 +3,8 @@ applications:
     memory: 1G
     disk-quota: 1G
     instances: 1
-    stack: cflinuxfs5
+    # Only this stack has a Java buildpack with ARM JREs on tetsube. On cflinuxfs5, Java runs emulated and starts too slowly.
+    stack: cflinuxfs4
     path: target/sashizu-0.1.0-SNAPSHOT.jar
     buildpacks:
       - java_buildpack
