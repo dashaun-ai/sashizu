@@ -8,8 +8,8 @@ the platform RabbitMQ instance with Spring Cloud Config Bus.
 ## Stack
 
 - Java 25 (SDKMAN pin: `25.0.3-librca`)
-- Spring Boot 4.2.1
-- Spring Cloud 2026.0.1
+- Spring Boot 4.2.x
+- Spring Cloud 2026.0.x
 - Spring Cloud Config Server with a Git backend
 - Spring Cloud Config Monitor and Bus over RabbitMQ
 - OTLP logs, metrics, and traces to Grafana LGTM
