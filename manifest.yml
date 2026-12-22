@@ -8,7 +8,6 @@ applications:
     buildpacks:
       - java_buildpack
     routes:
-      - route: sashizu.apps.127-0-0-1.nip.io
       - route: sashizu.apps.internal
     health-check-type: http
     health-check-http-endpoint: /actuator/health/readiness
@@ -16,10 +15,12 @@ applications:
       - kansei-rabbitmq
       - kansei-grafana-lgtm
     env:
+      BP_JAVA_VERSION: "25"
       JBP_CONFIG_OPEN_JDK_JRE: '{ jre: { version: 25.+ } }'
       SASHIZU_GIT_URI: https://github.com/dashaun-ai/okite.git
       SASHIZU_GIT_DEFAULT_LABEL: main
       SASHIZU_DOCKER_COMPOSE_ENABLED: "false"
+      SASHIZU_RABBITMQ_HOST: rabbitmq.kansei-services.svc.cluster.local
       OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://lgtm.kansei-services.svc.cluster.local:4318/v1/traces
       OTEL_EXPORTER_OTLP_METRICS_ENDPOINT: http://lgtm.kansei-services.svc.cluster.local:4318/v1/metrics
       OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: http://lgtm.kansei-services.svc.cluster.local:4318/v1/logs
