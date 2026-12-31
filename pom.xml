@@ -18,6 +18,7 @@
     <description>Central configuration and refresh instructions for the Kansei platform</description>
 
     <properties>
+        <byte-buddy.version>1.18.18</byte-buddy.version>
         <!-- Releases set this from the Git tag. -->
         <revision>0.1.0-SNAPSHOT</revision>
         <httpclient5.version>5.6.6</httpclient5.version>
